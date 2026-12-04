@@ -265,10 +265,10 @@ const ApplicationBoard: React.FC = () => {
   };
 
   return (
-    <div className="p-6 h-[calc(100vh-80px)] overflow-hidden">
+    <div className="h-[calc(100vh-80px)] overflow-hidden">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-slate-900">Application Board</h1>
-        <p className="text-sm text-slate-500 mt-1">Drag and drop applications between stages.</p>
+        <h1 className="text-2xl font-bold text-[rgb(var(--text-primary))]">Application Board</h1>
+        <p className="text-sm text-[rgb(var(--text-muted))] mt-1">Drag and drop applications between stages.</p>
       </div>
 
       <div className="flex gap-4 h-[calc(100vh-160px)] overflow-x-auto pb-4">

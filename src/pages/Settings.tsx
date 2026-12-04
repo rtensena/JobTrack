@@ -43,14 +43,14 @@ const Settings: React.FC = () => {
   };
 
   return (
-    <div className="p-6 max-w-4xl mx-auto space-y-6">
+    <div className="max-w-4xl mx-auto space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Settings</h1>
-        <p className="text-sm text-slate-500 mt-1">Manage your account and preferences.</p>
+        <h1 className="text-2xl font-bold text-[rgb(var(--text-primary))]">Settings</h1>
+        <p className="text-sm text-[rgb(var(--text-muted))] mt-1">Manage your account and preferences.</p>
       </div>
 
-      <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-        <div className="border-b border-slate-100">
+      <div className="card overflow-hidden">
+        <div className="border-b border-[rgb(var(--border-primary))]">
           <nav className="flex overflow-x-auto" aria-label="Settings tabs">
             {tabs.map((tab) => {
               const Icon = tab.icon;
@@ -61,8 +61,8 @@ const Settings: React.FC = () => {
                   onClick={() => setActiveTab(tab.id as typeof activeTab)}
                   className={`flex-shrink-0 px-6 py-4 border-b-2 text-sm font-medium transition-colors flex items-center gap-2 ${
                     isActive
-                      ? 'border-slate-900 text-slate-900'
-                      : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-200'
+                      ? 'border-primary-500 text-[rgb(var(--text-primary))]'
+                      : 'border-transparent text-[rgb(var(--text-muted))] hover:text-[rgb(var(--text-primary))] hover:border-[rgb(var(--border-secondary))]'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -77,38 +77,38 @@ const Settings: React.FC = () => {
           {activeTab === 'profile' && (
             <div className="space-y-6">
               <div className="flex items-center gap-6">
-                <div className="w-20 h-20 rounded-full bg-slate-100 flex items-center justify-center text-2xl font-bold text-slate-600">
+                <div className="w-20 h-20 rounded-full bg-[rgb(var(--bg-tertiary))] flex items-center justify-center text-2xl font-bold text-[rgb(var(--text-muted))]">
                   {formData.name.slice(0, 2).toUpperCase()}
                 </div>
                 <div>
-                  <p className="text-lg font-semibold text-slate-900">{formData.name}</p>
-                  <p className="text-sm text-slate-500">{formData.email}</p>
-                  <button className="mt-2 text-sm text-slate-600 hover:text-slate-900 underline">Change avatar</button>
+                  <p className="text-lg font-semibold text-[rgb(var(--text-primary))]">{formData.name}</p>
+                  <p className="text-sm text-[rgb(var(--text-muted))]">{formData.email}</p>
+                  <button className="mt-2 text-sm text-[rgb(var(--text-secondary))] hover:text-[rgb(var(--text-primary))] underline">Change avatar</button>
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Full Name</label>
+                  <label className="block text-xs font-medium text-[rgb(var(--text-secondary))] mb-1">Full Name</label>
                   <input
                     type="text"
                     value={formData.name}
                     onChange={(e) => handleChange('name', e.target.value)}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+                    className="input"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Email Address</label>
+                  <label className="block text-xs font-medium text-[rgb(var(--text-secondary))] mb-1">Email Address</label>
                   <input
                     type="email"
                     value={formData.email}
                     onChange={(e) => handleChange('email', e.target.value)}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+                    className="input"
                   />
                 </div>
               </div>
               <button
                 onClick={handleSave}
-                className="bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-800 transition-colors flex items-center gap-2"
+                className="btn-primary flex items-center gap-2"
               >
                 <Save className="w-4 h-4" />
                 Save Changes

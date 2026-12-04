@@ -61,52 +61,41 @@ const Interviews: React.FC = () => {
   };
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Interviews</h1>
-          <p className="text-sm text-slate-500 mt-1">Schedule and manage your interview pipeline.</p>
+          <h1 className="text-2xl font-bold text-[rgb(var(--text-primary))]">Interviews</h1>
+          <p className="text-sm text-[rgb(var(--text-muted))] mt-1">Schedule and manage your interview pipeline.</p>
         </div>
         <button
           onClick={handleAddClick}
-          className="bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-800 transition-colors shadow-sm flex items-center gap-2"
+          className="btn-primary flex items-center gap-2"
         >
           <Plus className="w-4 h-4" />
           Schedule Interview
         </button>
       </div>
 
-      <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-        <div className="p-4 border-b border-slate-100 flex flex-wrap gap-2">
-          <button
-            onClick={() => setFilter('all')}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-              filter === 'all' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'
-            }`}
-          >
-            All
-          </button>
-          <button
-            onClick={() => setFilter('upcoming')}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-              filter === 'upcoming' ? 'bg-emerald-50 text-emerald-700' : 'text-slate-600 hover:bg-slate-100'
-            }`}
-          >
-            Upcoming
-          </button>
-          <button
-            onClick={() => setFilter('past')}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-              filter === 'past' ? 'bg-slate-100 text-slate-700' : 'text-slate-600 hover:bg-slate-100'
-            }`}
-          >
-            Past
-          </button>
+      <div className="card">
+        <div className="p-4 border-b border-[rgb(var(--border-primary))] flex flex-wrap gap-2">
+          {(['all', 'upcoming', 'past'] as const).map((f) => (
+            <button
+              key={f}
+              onClick={() => setFilter(f)}
+              className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                filter === f
+                  ? 'bg-[rgb(var(--bg-tertiary))] text-[rgb(var(--text-primary))]'
+                  : 'text-[rgb(var(--text-muted))] hover:text-[rgb(var(--text-primary))]'
+              }`}
+            >
+              {f.charAt(0).toUpperCase() + f.slice(1)}
+            </button>
+          ))}
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead className="bg-slate-50">
+        <div className="table-container">
+          <table className="table">
+            <thead>
               <tr>
                 {[
                   { key: 'date', label: 'Date' },
@@ -117,65 +106,65 @@ const Interviews: React.FC = () => {
                   { key: 'locationOrLink', label: 'Location / Link' },
                   { key: 'result', label: 'Result' },
                 ].map((col) => (
-                  <th key={col.key} className="px-4 py-3 text-xs font-medium text-slate-500 uppercase tracking-wide">
+                  <th key={col.key}>
                     {col.label}
                   </th>
                 ))}
-                <th className="px-4 py-3 text-xs font-medium text-slate-500 uppercase tracking-wide">Actions</th>
+                <th className="text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[rgb(var(--border-primary))]">
               {filteredInterviews.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="px-4 py-12 text-center text-slate-500">
+                  <td colSpan={8} className="px-4 py-12 text-center text-[rgb(var(--text-muted))]">
                     {filter === 'upcoming' ? 'No upcoming interviews scheduled.' : 'No past interviews recorded.'}
                   </td>
                 </tr>
               ) : (
                 filteredInterviews.map((interview) => (
-                  <tr key={interview.id} className="hover:bg-slate-50">
+                  <tr key={interview.id}>
                     <td className="px-4 py-4">
-                      <div className="flex items-center gap-2">
-                        <Calendar className="w-4 h-4 text-slate-400" />
+                      <div className="flex items-center gap-2 text-[rgb(var(--text-primary))]">
+                        <Calendar className="w-4 h-4 text-[rgb(var(--text-muted))]" />
                         <span>{new Date(interview.date).toLocaleDateString()}</span>
                       </div>
                     </td>
                     <td className="px-4 py-4">
-                      <div className="flex items-center gap-2">
-                        <Clock className="w-4 h-4 text-slate-400" />
+                      <div className="flex items-center gap-2 text-[rgb(var(--text-primary))]">
+                        <Clock className="w-4 h-4 text-[rgb(var(--text-muted))]" />
                         <span>{interview.time}</span>
                       </div>
                     </td>
                     <td className="px-4 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-xs font-bold text-slate-600 uppercase">
+                        <div className="w-8 h-8 rounded-lg bg-[rgb(var(--bg-tertiary))] flex items-center justify-center text-xs font-bold text-[rgb(var(--text-muted))] uppercase">
                           {interview.companyName.slice(0, 2)}
                         </div>
-                        <span className="font-medium text-slate-900">{interview.companyName}</span>
+                        <span className="font-medium text-[rgb(var(--text-primary))]">{interview.companyName}</span>
                       </div>
                     </td>
-                    <td className="px-4 py-4 text-slate-600">{interview.position}</td>
-                    <td className="px-4 py-4 text-slate-500">{interview.interviewStage}</td>
+                    <td className="px-4 py-4 text-[rgb(var(--text-secondary))]">{interview.position}</td>
+                    <td className="px-4 py-4 text-[rgb(var(--text-muted))]">{interview.interviewStage}</td>
                     <td className="px-4 py-4">
-                      <div className="flex items-center gap-2">
-                        <MapPin className="w-4 h-4 text-slate-400" />
+                      <div className="flex items-center gap-2 text-[rgb(var(--text-secondary))]">
+                        <MapPin className="w-4 h-4 text-[rgb(var(--text-muted))]" />
                         <span className="truncate max-w-xs">{interview.locationOrLink}</span>
                       </div>
                     </td>
                     <td className="px-4 py-4">
                       <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium ${
-                        interview.result === 'Scheduled' ? 'bg-blue-50 text-blue-700' :
-                        interview.result === 'Passed' ? 'bg-emerald-50 text-emerald-700' :
-                        interview.result === 'Failed' ? 'bg-rose-50 text-rose-700' :
-                        'bg-amber-50 text-amber-700'
+                        interview.result === 'Scheduled' ? 'bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300' :
+                        interview.result === 'Passed' ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300' :
+                        interview.result === 'Failed' ? 'bg-rose-50 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300' :
+                        'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300'
                       }`}>
                         {interview.result}
                       </span>
                     </td>
-                    <td className="px-4 py-4">
-                      <div className="flex items-center gap-1">
-                        <button onClick={() => handleEdit(interview)} className="p-1.5 text-slate-400 hover:text-slate-600 rounded hover:bg-slate-100"><Edit2 className="w-4 h-4" /></button>
-                        <button onClick={() => handleDelete(interview.id)} className="p-1.5 text-slate-400 hover:text-rose-600 rounded hover:bg-rose-50"><Trash2 className="w-4 h-4" /></button>
+                    <td className="px-4 py-4 text-right">
+                      <div className="flex items-center justify-end gap-1">
+                        <button onClick={() => handleEdit(interview)} className="btn-icon"><Edit2 className="w-4 h-4" /></button>
+                        <button onClick={() => handleDelete(interview.id)} className="btn-icon text-rose-500 hover:bg-rose-500/10"><Trash2 className="w-4 h-4" /></button>
                       </div>
                     </td>
                   </tr>
@@ -188,79 +177,79 @@ const Interviews: React.FC = () => {
 
       {showModal && (
         <div className="fixed inset-0 bg-black/30 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-xl shadow-xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
-            <div className="p-6 border-b border-slate-100 flex justify-between items-center">
-              <h2 className="text-lg font-semibold text-slate-900">{editingInterview ? 'Edit Interview' : 'Schedule Interview'}</h2>
-              <button onClick={() => { setShowModal(false); setEditingInterview(null); setFormData({}); }} className="text-slate-400 hover:text-slate-600">×</button>
+          <div className="card rounded-xl shadow-xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
+            <div className="p-6 border-b border-[rgb(var(--border-primary))] flex justify-between items-center">
+              <h2 className="text-lg font-semibold text-[rgb(var(--text-primary))]">{editingInterview ? 'Edit Interview' : 'Schedule Interview'}</h2>
+              <button onClick={() => { setShowModal(false); setEditingInterview(null); setFormData({}); }} className="text-[rgb(var(--text-muted))] hover:text-[rgb(var(--text-primary))]">×</button>
             </div>
             <div className="p-6 space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div className="col-span-2">
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Company *</label>
+                  <label className="block text-xs font-medium text-[rgb(var(--text-secondary))] mb-1">Company *</label>
                   <input
                     type="text"
                     value={formData.companyName || ''}
                     onChange={(e) => setFormData({...formData, companyName: e.target.value})}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+                    className="input"
                     required
                   />
                 </div>
                 <div className="col-span-2">
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Position *</label>
+                  <label className="block text-xs font-medium text-[rgb(var(--text-secondary))] mb-1">Position *</label>
                   <input
                     type="text"
                     value={formData.position || ''}
                     onChange={(e) => setFormData({...formData, position: e.target.value})}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+                    className="input"
                     required
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Interview Stage</label>
+                  <label className="block text-xs font-medium text-[rgb(var(--text-secondary))] mb-1">Interview Stage</label>
                   <input
                     type="text"
                     value={formData.interviewStage || ''}
                     onChange={(e) => setFormData({...formData, interviewStage: e.target.value})}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/10"
-                    placeholder="e.g., Technical Round, System Design, Behavioral"
+                    className="input"
+                    placeholder="e.g., Technical Round, System Design"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Date *</label>
+                  <label className="block text-xs font-medium text-[rgb(var(--text-secondary))] mb-1">Date *</label>
                   <input
                     type="date"
                     value={formData.date || ''}
                     onChange={(e) => setFormData({...formData, date: e.target.value})}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+                    className="input"
                     required
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Time *</label>
+                  <label className="block text-xs font-medium text-[rgb(var(--text-secondary))] mb-1">Time *</label>
                   <input
                     type="time"
                     value={formData.time || ''}
                     onChange={(e) => setFormData({...formData, time: e.target.value})}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+                    className="input"
                     required
                   />
                 </div>
                 <div className="col-span-2">
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Location / Meeting Link *</label>
+                  <label className="block text-xs font-medium text-[rgb(var(--text-secondary))] mb-1">Location / Meeting Link *</label>
                   <input
                     type="text"
                     value={formData.locationOrLink || ''}
                     onChange={(e) => setFormData({...formData, locationOrLink: e.target.value})}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+                    className="input"
                     required
                   />
                 </div>
                 <div className="col-span-2">
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Result</label>
+                  <label className="block text-xs font-medium text-[rgb(var(--text-secondary))] mb-1">Result</label>
                   <select
                     value={formData.result || 'Scheduled'}
                     onChange={(e) => setFormData({...formData, result: e.target.value as Interview['result']})}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+                    className="input"
                   >
                     <option value="Scheduled">Scheduled</option>
                     <option value="Passed">Passed</option>
@@ -269,25 +258,25 @@ const Interviews: React.FC = () => {
                   </select>
                 </div>
                 <div className="col-span-2">
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Notes</label>
+                  <label className="block text-xs font-medium text-[rgb(var(--text-secondary))] mb-1">Notes</label>
                   <textarea
                     value={formData.notes || ''}
                     onChange={(e) => setFormData({...formData, notes: e.target.value})}
                     rows={3}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+                    className="input"
                   />
                 </div>
               </div>
-              <div className="flex justify-end gap-3 pt-4 border-t border-slate-100">
+              <div className="flex justify-end gap-3 pt-4 border-t border-[rgb(var(--border-primary))]">
                 <button
                   onClick={() => { setShowModal(false); setEditingInterview(null); setFormData({}); }}
-                  className="px-4 py-2 text-sm font-medium text-slate-600 border border-slate-200 rounded-lg hover:bg-slate-50"
+                  className="btn-secondary"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleSubmit}
-                  className="px-4 py-2 text-sm font-medium text-white bg-slate-900 rounded-lg hover:bg-slate-800"
+                  className="btn-primary"
                 >
                   {editingInterview ? 'Save Changes' : 'Schedule Interview'}
                 </button>

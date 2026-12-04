@@ -21,16 +21,16 @@ const App: React.FC = () => {
   const CurrentPage = pages.find(p => p.id === currentTab)?.component || Dashboard;
 
   return (
-    <div className="min-h-screen bg-slate-50 flex">
+    <div className="min-h-screen bg-[rgb(var(--bg-primary))] flex">
       <button
-        className="lg:hidden fixed top-4 left-4 z-50 p-2 bg-white border border-slate-200 rounded-lg shadow-lg"
+        className="lg:hidden fixed top-4 left-4 z-50 p-2 bg-[rgb(var(--bg-secondary))] border border-[rgb(var(--border-primary))] rounded-lg shadow-lg"
         onClick={() => setSidebarOpen(true)}
         aria-label="Open menu"
       >
-        <Menu className="w-6 h-6" />
+        <Menu className="w-6 h-6 text-[rgb(var(--text-primary))]" />
       </button>
 
-      <Sidebar currentTab={currentTab} setCurrentTab={setCurrentTab} />
+      <Sidebar currentTab={currentTab} setCurrentTab={setCurrentTab} isOpen={sidebarOpen} />
 
       {sidebarOpen && (
         <div
@@ -39,7 +39,7 @@ const App: React.FC = () => {
         />
       )}
 
-      <div className="flex-1 flex flex-col min-w-0 lg:ml-64">
+      <div className="flex-1 flex flex-col min-w-0 lg:ml-64 lg:border-l lg:border-[rgb(var(--border-primary))]">
         <Topnav
           title={pages.find(p => p.id === currentTab)?.label || 'JobTrack'}
           searchTerm={searchTerm}
@@ -49,7 +49,7 @@ const App: React.FC = () => {
           }}
         />
 
-        <main className="flex-1 overflow-auto">
+        <main className="flex-1 overflow-auto p-6 lg:p-8">
           <CurrentPage />
         </main>
       </div>
