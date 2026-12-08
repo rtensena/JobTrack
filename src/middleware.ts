@@ -15,7 +15,9 @@ export default auth((req) => {
     return NextResponse.redirect(new URL('/auth/signin', req.nextUrl));
   }
 
-  if (isLoggedIn && isAuthPage && isAuthPage !== '/auth/signin') {
+  const isSignIn = req.nextUrl.pathname === '/auth/signin';
+
+  if (isLoggedIn && isAuthPage && !isSignIn) {
     return NextResponse.redirect(new URL('/dashboard', req.nextUrl));
   }
 
