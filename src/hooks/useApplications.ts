@@ -1,6 +1,7 @@
 'use client';
 
 import useSWR, { mutate } from 'swr';
+import { toast } from 'sonner';
 import type { Application } from '@/types/sheets';
 
 const fetcher = (url: string) => fetch(url).then(res => res.json());
@@ -42,15 +43,18 @@ export function useApplications() {
         { revalidate: false }
       );
       
+      toast.success('Application added');
       return serverApp;
     } catch (err) {
-      // Rollback handled by rollbackOnError
+      toast.error('Failed to add application');
       throw err;
     }
   };
 
   const update = async (id: string, updates: Partial<Application>) => {
     const apps = data || [];
+    const currentApp = apps.find(app => app.id === id);
+    const clientUpdatedAt = currentApp?.updatedAt;
     const optimisticApps = apps.map(app => app.id === id ? { ...app, ...updates } : app);
     
     await mutate(
@@ -65,8 +69,22 @@ export function useApplications() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(updates),
       });
-      if (!res.ok) throw new Error('Failed to update');
+      if (!res.ok) {
+        if (res.status === 409) {
+          toast.warning('Data changed by another user, refreshed');
+          await mutate('/api/applications', undefined, { revalidate: true });
+          return;
+        }
+        throw new Error('Failed to update');
+      }
       const serverApp = await res.json();
+      
+      // Conflict detection: if server's updatedAt differs from what we had
+      if (clientUpdatedAt && serverApp.updatedAt && clientUpdatedAt !== serverApp.updatedAt) {
+        toast.warning('Data changed by another user, refreshed');
+        await mutate('/api/applications', undefined, { revalidate: true });
+        return serverApp;
+      }
       
       await mutate(
         '/api/applications',
@@ -75,8 +93,10 @@ export function useApplications() {
         { revalidate: false }
       );
       
+      toast.success('Application updated');
       return serverApp;
     } catch (err) {
+      toast.error('Failed to update application');
       throw err;
     }
   };
@@ -100,7 +120,10 @@ export function useApplications() {
         (current: Application[] | undefined) => current?.filter(app => app.id !== id) ?? [],
         { revalidate: false }
       );
+      
+      toast.success('Application deleted');
     } catch (err) {
+      toast.error('Failed to delete application');
       throw err;
     }
   };

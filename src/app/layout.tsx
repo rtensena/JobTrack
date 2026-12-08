@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { SessionProvider } from '@/components/providers/SessionProvider';
+import { SWRProvider } from '@/lib/swr-config';
+import { Toaster } from 'sonner';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -25,7 +27,12 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.ico" sizes="any" />
       </head>
       <body className="min-h-screen bg-background font-sans antialiased">
-        <SessionProvider>{children}</SessionProvider>
+        <SessionProvider>
+          <SWRProvider>
+            {children}
+            <Toaster position="top-right" richColors />
+          </SWRProvider>
+        </SessionProvider>
       </body>
     </html>
   );

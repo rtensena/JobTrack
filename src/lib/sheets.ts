@@ -39,6 +39,7 @@ export const SHEET_HEADER_MAP: Record<string, string> = {
   'Contact Person': 'contactPerson',
   'Email Contact': 'contactEmail',
   'Catatan': 'notes',
+  'Terakhir Diperbarui': 'updatedAt',
 };
 
 export const INTERVIEW_HEADER_MAP: Record<string, string> = {
@@ -52,6 +53,7 @@ export const INTERVIEW_HEADER_MAP: Record<string, string> = {
   'Lokasi/Link': 'locationOrLink',
   'Catatan Interview': 'notes',
   'Hasil': 'result',
+  'Terakhir Diperbarui': 'updatedAt',
 };
 
 export const SPREADSHEET_ID = process.env.SHEETS_SPREADSHEET_ID ?? '';
@@ -104,7 +106,8 @@ export async function writeApplication(app: Omit<Application, 'id'> & { id?: str
   });
   const headers = res.data.values?.[0] || Object.keys(SHEET_HEADER_MAP);
   const id = app.id || Math.random().toString(36).substring(2, 9);
-  const newApp = { ...app, id };
+  const now = new Date().toISOString();
+  const newApp = { ...app, id, updatedAt: now };
   const row = objectToRow(newApp, headers, SHEET_HEADER_MAP);
 
   await sheets.spreadsheets.values.append({
@@ -122,7 +125,8 @@ export async function updateApplication(id: string, updates: Partial<Application
   const index = apps.findIndex(a => a.id === id);
   if (index === -1) return null;
 
-  const updated = { ...apps[index], ...updates };
+  const now = new Date().toISOString();
+  const updated = { ...apps[index], ...updates, updatedAt: now };
   const sheets = await getSheetsClient();
   const res = await sheets.spreadsheets.values.get({
     spreadsheetId: SPREADSHEET_ID,
@@ -186,7 +190,8 @@ export async function writeInterview(interview: Omit<Interview, 'id'> & { id?: s
   });
   const headers = res.data.values?.[0] || Object.keys(INTERVIEW_HEADER_MAP);
   const id = interview.id || Math.random().toString(36).substring(2, 9);
-  const newInterview = { ...interview, id };
+  const now = new Date().toISOString();
+  const newInterview = { ...interview, id, updatedAt: now };
   const row = objectToRow(newInterview, headers, INTERVIEW_HEADER_MAP);
 
   await sheets.spreadsheets.values.append({
@@ -204,7 +209,8 @@ export async function updateInterview(id: string, updates: Partial<Interview>): 
   const index = interviews.findIndex(i => i.id === id);
   if (index === -1) return null;
 
-  const updated = { ...interviews[index], ...updates };
+  const now = new Date().toISOString();
+  const updated = { ...interviews[index], ...updates, updatedAt: now };
   const sheets = await getSheetsClient();
   const res = await sheets.spreadsheets.values.get({
     spreadsheetId: SPREADSHEET_ID,
