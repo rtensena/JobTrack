@@ -2,7 +2,12 @@
 
 import { ReactNode } from 'react';
 import { SessionProvider as NextAuthSessionProvider } from 'next-auth/react';
+import { SWRProvider } from '@/lib/swr-config';
 
 export function SessionProvider({ children }: { children: ReactNode }) {
-  return <NextAuthSessionProvider>{children}</NextAuthSessionProvider>;
+  return (
+    <SWRProvider>
+      <NextAuthSessionProvider>{children}</NextAuthSessionProvider>
+    </SWRProvider>
+  );
 }
